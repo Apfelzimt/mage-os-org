@@ -13,10 +13,8 @@ import { getLatestSpecs } from '~/utils/systemSpecs';
 const releasePosts = await findReleasePosts();
 const latestRelease = releasePosts.length > 0 ? releasePosts[0] : null;
 
-// Projects pin an exact version, so upgrading means raising the constraint first.
-const specs = await getLatestSpecs();
-const [latestMajor, latestMinor] = specs.mageosVersion.split('.');
-const upgradeConstraint = `^${latestMajor}.${latestMinor}`;
+// The upgrade steps name the exact latest release: require-commerce warns about version ranges.
+const { mageosVersion: latestVersion } = await getLatestSpecs();
 
 const metadata = {
   title: 'Releases',
@@ -118,18 +116,17 @@ const metadata = {
       <hr />
 
       <h2>Upgrading</h2>
-
-      <h3>From a Previous Mage-OS Version</h3>
       <p>
-        Upgrade your existing Mage-OS installation to the latest version. Projects pin an exact version in
-        <code>composer.json</code>, so set the new version first:
+        Upgrade an existing Mage-OS installation to the latest version. Your project's <code>composer.json</code> pins exact
+        versions of Mage-OS and its Composer plugins, and <code>composer require-commerce</code> moves them all to the new
+        release:
       </p>
       <CodeBlock
         code={`# Step 1: Set the new version
-composer require mage-os/product-community-edition=${upgradeConstraint} --no-update
+composer require-commerce mage-os/product-community-edition=${latestVersion} --no-update
 
 # Step 2: Update packages
-composer update mage-os/product-community-edition --with-all-dependencies
+composer update
 
 # Step 3: Run database migrations
 bin/magento setup:upgrade
@@ -148,13 +145,6 @@ bin/magento cache:flush`}
         Always back up your database and files before performing any upgrade. Test the upgrade in a staging environment
         first.
       </Callout>
-
-      <h3>From Magento Open Source</h3>
-      <p>
-        Migrating from Magento to Mage-OS is straightforward and typically takes 15-30 minutes. Your existing
-        extensions, themes, and customizations remain compatible.
-      </p>
-      <p>See the <a href="/get-started/migration-guide">Migration Guide</a> for step-by-step instructions.</p>
 
       <hr />
 
