@@ -129,8 +129,10 @@ The new bundled modules come from their own teams. Mago and `mage-os/module-ai-b
 
 #### Upgrading from an older Mage-OS version
 
+Use `composer require-commerce`. It also updates the Composer plugins your root `composer.json` pins to the old release. A plain `composer require` stops with a conflict on `mage-os/composer-dependency-version-audit-plugin`.
+
 ```bash
-composer require mage-os/product-community-edition=^4.0 --no-update
+composer require-commerce mage-os/product-community-edition=4.0.0 --no-update
 composer update
 bin/magento setup:upgrade
 ```
