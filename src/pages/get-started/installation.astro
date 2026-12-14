@@ -38,7 +38,7 @@ const installerTabs = [
     <Fragment slot="title">Installation Guide</Fragment>
     <Fragment slot="subtitle">
       Comprehensive installation guide for <strong>Mage-OS</strong> covering all deployment methods. For a quick setup, see
-      the <a href="/get-started/quick-start" class="text-primary hover:underline">Quick Start Guide</a>.
+      the <a href="/get-started/quick-start/" class="text-primary hover:underline">Quick Start Guide</a>.
     </Fragment>
   </PageHero>
 
@@ -95,7 +95,7 @@ const installerTabs = [
             <Callout type="info" title="Prerequisites">
               <p class="mb-2">
                 Ensure your system meets the <a
-                  href="/get-started/system-requirements"
+                  href="/get-started/system-requirements/"
                   class="text-primary hover:underline">System Requirements</a
                 >:
               </p>
@@ -254,7 +254,7 @@ bin/magento cache:flush`}
         </div>
 
         <!-- Docker Tab -->
-        <div data-tab="docker">
+        <div data-tab="docker" id="docker-installation" class="scroll-mt-36">
           <div class="bg-white dark:bg-slate-900 rounded-lg p-6 shadow-sm">
             <div class="flex items-center gap-3 mb-6">
               <Icon name="tabler:brand-docker" class="w-8 h-8 text-icon" />
@@ -774,7 +774,7 @@ sudo apt install -y nginx mysql-server composer
       </div>
 
       <!-- Nginx -->
-      <div class="border dark:border-gray-700 rounded-lg overflow-hidden min-w-0">
+      <div id="nginx-configuration" class="border dark:border-gray-700 rounded-lg overflow-hidden min-w-0 scroll-mt-24">
         <div class="bg-gray-50 dark:bg-gray-800/50 p-4 flex items-center gap-3">
           <Icon name="tabler:brand-docker" class="w-6 h-6 text-green-600 dark:text-green-400" />
           <h3 class="font-bold dark:text-white">Nginx Configuration</h3>
@@ -1009,7 +1009,7 @@ bin/magento cache:flush`}
             icon: 'tabler:checklist',
             callToAction: {
               text: 'View Requirements',
-              href: '/get-started/system-requirements',
+              href: '/get-started/system-requirements/',
             },
           },
           {
@@ -1018,7 +1018,7 @@ bin/magento cache:flush`}
             icon: 'tabler:refresh',
             callToAction: {
               text: 'Start Migration',
-              href: '/get-started/migration-guide',
+              href: '/get-started/migration-guide/',
             },
           },
           {
@@ -1027,7 +1027,7 @@ bin/magento cache:flush`}
             icon: 'tabler:rocket',
             callToAction: {
               text: 'Quick Start',
-              href: '/get-started/quick-start',
+              href: '/get-started/quick-start/',
             },
           },
           {

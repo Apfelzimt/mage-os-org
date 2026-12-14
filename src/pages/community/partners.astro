@@ -27,7 +27,7 @@ const membersByTier = groupMembersByTier(members);
 const communityStats = await getCommunityStats();
 
 const metadata = {
-  title: 'Partners & Members | Mage-OS',
+  title: 'Partners & Members',
   description:
     'Meet the companies and individuals supporting Mage-OS. Our partners and members make open-source commerce possible through their contributions.',
   openGraph: {
@@ -44,10 +44,10 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Support Mage-OS',
-        href: '/community#partner-tiers',
+        href: '/community/#partner-tiers',
         icon: 'tabler:heart',
       },
-      { text: 'Join the Community', href: '/community' },
+      { text: 'Join the Community', href: '/community/' },
     ]}
   >
     <Fragment slot="title">
@@ -414,17 +414,17 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Support Mage-OS',
-        href: '/community#partner-tiers',
+        href: '/community/#partner-tiers',
         icon: 'tabler:heart',
       },
       {
         text: 'Join the Community',
-        href: '/community',
+        href: '/community/',
         icon: 'tabler:users',
       },
       {
         text: 'Contact Us',
-        href: '/contact',
+        href: '/contact/',
       },
     ]}
   >

@@ -4,7 +4,7 @@ publishDate: "2023-05-18T00:00:00.000Z"
 category: "Events"
 author: "john-hughes"
 draft: false
-excerpt: "Mage Titans returned to Manchester, UK, on April 22nd 2023, for the first time in nearly 4 and half years, and what a comeback it was! Over 150 passionate..."
+excerpt: "John Hughes on Mage Titans in Manchester on April 22, 2023: the Dev Exchange debate, Vinai Kopp's talk on building Mage-OS, and the Future of Magento panel."
 image: "~/assets/images/blog/2023/MageTitans-1.png"
 ---
 
@@ -154,6 +154,6 @@ Our key takeaways from the event are:
 
 - We need to continue promoting our openness and desire for collaboration; we recruited a few new folks to our weekly tech and content meetings off the back of the event, and we hope to continue to grow these committees moving forward
 
-On that note, if you’d like to get more involved, whether by simply joining the discussion on our Discord Server or by joining one of our committees, please visit our [Get Involved page](/community/contributing). And, if you want to feel the passion of the community first-hand, then check out our [events page](https://mage-os.org/community/events/) for what is upcoming next.
+On that note, if you’d like to get more involved, whether by simply joining the discussion on our Discord Server or by joining one of our committees, please visit our [Get Involved page](/community/contributing). And, if you want to feel the passion of the community first-hand, then check out our [events page](https://mage-os.org/events/) for what is upcoming next.
 
 Finally, we’d like to express our thanks to Gareth, Rob, Molly, Jon and the rest of the Space 48 team for bringing back Mage Titans and putting on an incredible event. We look forward to the next edition!

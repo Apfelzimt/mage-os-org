@@ -11,7 +11,8 @@ import ItemGrid from '~/components/ui/ItemGrid.astro';
 const metadata = {
   title: 'Is Mage-OS Right For You? | Platform Decision Guide',
   description:
-    'A decision guide to help merchants, developers, and agencies evaluate if Mage-OS is the right e-commerce platform for their needs, budget, and technical capacity.',
+    'Is Mage-OS the right ecommerce platform for you? A decision guide for merchants, developers and agencies, weighing your needs, budget and technical capacity.',
+  ignoreTitleTemplate: true,
   openGraph: {
     images: [{ url: '/og/page/is-it-right-for-you.png', width: 1200, height: 630 }],
   },
@@ -380,7 +381,7 @@ const metadata = {
             icon: 'tabler:rocket',
             callToAction: {
               text: 'Quick Start Guide',
-              href: '/get-started/quick-start',
+              href: '/get-started/quick-start/',
             },
           },
           {
@@ -389,7 +390,7 @@ const metadata = {
             icon: 'tabler:building',
             callToAction: {
               text: 'Partner Directory',
-              href: '/community/partners',
+              href: '/community/partners/',
             },
           },
           {
@@ -398,7 +399,7 @@ const metadata = {
             icon: 'tabler:message-circle',
             callToAction: {
               text: 'Join Discord',
-              href: '/discord-channel',
+              href: '/discord-channel/',
             },
           },
         ]}

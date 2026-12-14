@@ -10,12 +10,19 @@ import ChecklistItem from '~/components/ui/ChecklistItem.astro';
 import { Icon } from 'astro-icon/components';
 import CodeBlock from '~/components/ui/CodeBlock.astro';
 import { getLatestSpecs } from '~/utils/systemSpecs';
+import {
+  migrationScriptCommand,
+  migrationScriptMagentoVersion,
+  migrationScriptRepositoryUrl,
+} from '~/utils/migrationScript';
 
 const specs = await getLatestSpecs();
 
 const metadata = {
-  title: 'Migration Guide',
-  description: 'Seamlessly migrate from Magento Open Source to Mage-OS with minimal downtime and full compatibility.',
+  title: 'Migrate from Magento to Mage-OS: Step-by-Step Guide',
+  description:
+    'Migrate from Magento Open Source to Mage-OS: the pre-migration checklist, the four migration steps, extension compatibility and how to roll back if needed.',
+  ignoreTitleTemplate: true,
   openGraph: {
     images: [{ url: '/og/page/migration-guide.png', width: 1200, height: 630 }],
   },
@@ -24,7 +31,7 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <PageHero tagline="Get Started" variant="default">
-    <Fragment slot="title">Migration Guide</Fragment>
+    <Fragment slot="title">Migrate from Magento to Mage-OS</Fragment>
     <Fragment slot="subtitle">
       Migrating from Magento Open Source to Mage-OS is straightforward and typically takes <strong
         >under 30 minutes</strong
@@ -132,7 +139,9 @@ const metadata = {
             >)</ChecklistItem
           >
           <ChecklistItem>Sufficient disk space (at least 2x current installation size)</ChecklistItem>
-          <ChecklistItem>Current Magento version is 2.4.6 or later</ChecklistItem>
+          <ChecklistItem
+            >Current Magento version is {migrationScriptMagentoVersion} (including patch versions)</ChecklistItem
+          >
         </div>
       </div>
 
@@ -225,22 +234,18 @@ tar -czvf magento-backup.tar.gz /path/to/magento`}
 
       <CodeBlock
         code={`cd /path/to/your/magento
-bash <(curl -s https://raw.githubusercontent.com/mage-os-lab/migrate-m2-to-mageos/refs/heads/main/migrate-to-mage-os.sh)`}
+${migrationScriptCommand}`}
         lang="bash"
       />
 
       <Callout type="warning" title="Script Requirements">
         <ul class="text-sm mt-1 space-y-1 list-disc list-inside">
-          <li>Magento 2.4.8 or later (including patch versions)</li>
+          <li>Magento {migrationScriptMagentoVersion} (including patch versions)</li>
           <li>Developer mode enabled</li>
           <li>Local or staging environment only — <strong>do not run on production</strong></li>
         </ul>
         <p class="mt-2 text-sm">
-          <a
-            href="https://github.com/mage-os-lab/migrate-m2-to-mageos"
-            target="_blank"
-            class="text-primary hover:underline"
-          >
+          <a href={migrationScriptRepositoryUrl} target="_blank" class="text-primary hover:underline">
             View script documentation on GitHub →
           </a>
         </p>
@@ -284,7 +289,7 @@ bin/magento cache:flush`}
         code={`# Check version
 bin/magento --version
 
-# Should output: Mage-OS 2.x.x`}
+# Should report Mage-OS and the installed version`}
         lang="bash"
       />
     </div>
@@ -569,7 +574,7 @@ bin/magento setup:static-content:deploy -f`}
           </div>
           <ul class="space-y-3">
             <li>
-              <a href="/discord-channel" class="flex items-center gap-2 text-primary hover:underline font-medium">
+              <a href="/discord-channel/" class="flex items-center gap-2 text-primary hover:underline font-medium">
                 <Icon name="tabler:brand-discord" class="w-5 h-5" />
                 Discord - Real-time help
               </a>
@@ -622,7 +627,7 @@ bin/magento setup:static-content:deploy -f`}
             </li>
           </ul>
           <a
-            href="/community/partners"
+            href="/community/partners/"
             class="inline-flex items-center gap-2 mt-4 text-primary hover:underline font-medium"
           >
             Find a Mage-OS Partner
@@ -650,7 +655,7 @@ bin/magento setup:static-content:deploy -f`}
           icon: 'tabler:rocket',
           callToAction: {
             text: 'View Guide',
-            href: '/get-started/quick-start',
+            href: '/get-started/quick-start/',
           },
         },
         {
@@ -659,7 +664,7 @@ bin/magento setup:static-content:deploy -f`}
           icon: 'tabler:checklist',
           callToAction: {
             text: 'View Requirements',
-            href: '/get-started/system-requirements',
+            href: '/get-started/system-requirements/',
           },
         },
         {
@@ -668,7 +673,7 @@ bin/magento setup:static-content:deploy -f`}
           icon: 'tabler:sparkles',
           callToAction: {
             text: 'View Features',
-            href: '/product/features',
+            href: '/product/features/',
           },
         },
       ]}

@@ -4,7 +4,7 @@ publishDate: "2023-03-12T00:00:00.000Z"
 category: "Case Studies"
 author: "mage-os-team"
 draft: false
-excerpt: "Hollywood love stories usually start with some ups and downs in a relationship and then a big showdown – preferably with a great sunset as a backdrop. True..."
+excerpt: "UK-based Online Spy Shop on Magento 2 since 2018: key features, a OneStepCheckout checkout with Stripe, and a Hyvä frontend from 2021 for Core Web Vitals."
 image: "~/assets/images/blog/2023/OnlineSpyShop.png"
 ---
 
@@ -24,7 +24,7 @@ Back in 2018 – and still valid today – Online Spy Shop’s USP was very simp
 
 To back this, the online store has, from the beginning, certain functions considered mandatory:
 
-1. Customer reviews: These show real examples of customer satisfaction to generate trust. (Do you want to implement such a powerful feature? [Read more here](https://mage-os.org/why-magento/features/marketing-seo/).)
+1. Customer reviews: These show real examples of customer satisfaction to generate trust. (Do you want to implement such a powerful feature? [Read more here](https://mage-os.org/product/features/).)
 
 3. Site search: Helps the customer to find his product as quickly as possible without any distraction – if not wanted.
 

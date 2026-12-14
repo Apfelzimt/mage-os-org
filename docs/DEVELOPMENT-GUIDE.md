@@ -16,7 +16,9 @@ This guide documents development patterns, components, and conventions for AI to
 - [Background Patterns](#background-patterns)
 - [Content Patterns](#content-patterns)
 - [Common Conventions](#common-conventions)
+- [Site Search](#site-search)
 - [Accessibility Requirements](#accessibility-requirements)
+- [AI Agents (llms.txt and Markdown Pages)](#ai-agents-llmstxt-and-markdown-pages)
 
 ---
 
@@ -306,9 +308,9 @@ import AccordionFAQ from '~/components/ui/AccordionFAQ.astro';
 ```astro
 import Button from '~/components/ui/Button.astro';
 
-<Button variant="primary" text="Get Started" href="/get-started" />
+<Button variant="primary" text="Get Started" href="/get-started/" />
 <Button variant="secondary" text="Learn More" icon="tabler:arrow-right" />
-<Button variant="link" text="View Documentation" href="/docs" />
+<Button variant="link" text="View Documentation" href="/docs/" />
 ```
 
 ---
@@ -833,6 +835,29 @@ When component props accept HTML strings, use Fragment:
 <Fragment set:html={htmlContent} />
 ```
 
+### Internal Links End in a Slash
+
+Pages are built as folders (`about/index.html`), so Cloudflare Pages serves them at `/about/` and redirects `/about` there. Link to the final URL, so visitors and search engines don't go through a redirect:
+
+- In `.astro` and `.ts` files, write `href="/get-started/installation/"`, or use `getPermalink('/get-started/installation')`, which adds the slash (`site.trailingSlash: true` in `src/config.yaml`).
+- Put a query or anchor after the slash: `/labs/?category=Payment` or `` `${getPermalink('/community')}#get-involved` ``. `getPermalink('/community#get-involved')` would put the slash after the anchor.
+- Links in Markdown posts and MDX pages get the slash when the site is built (`trailingSlashLinksRehypePlugin` in `src/utils/frontmatter.ts`), so authors can write `/faq`.
+- Files keep their names: `/rss.xml`, `/og/page/home.png`.
+- New redirects in `public/_redirects` point at the URL with the slash.
+
+`npm test` fails when a page link in `src/` lacks the slash.
+
+---
+
+## Site Search
+
+Search runs on [Pagefind](https://pagefind.app), entirely static. After `npm run build`, `src/integrations/search.ts` indexes the `<main>` element of every searchable page and writes the index to `dist/pagefind/`. The search button in the header, Ctrl/Cmd+K or `/` open `src/components/common/SearchDialog.astro`, which loads Pagefind's UI and index on first use.
+
+- Every page is searchable unless it is noindex. Pass `searchable={false}` to `PageLayout` to leave a page out; the blog, category and tag listings do.
+- Inside `<main>`, add `data-pagefind-ignore` to content that shouldn't be searchable, such as the related posts under a post.
+- Results show the page's metadata title, not its first heading.
+- The dev server has no index. To try search, run `npm run build` and then `npm run preview`.
+
 ---
 
 ## Accessibility Requirements
@@ -862,6 +887,26 @@ All color combinations must maintain sufficient contrast in both modes.
 
 ---
 
+## AI Agents (llms.txt and Markdown Pages)
+
+The build writes agent-readable versions of the site (`src/integrations/llms.ts`):
+
+- **Markdown pages**: every indexable page links its Markdown version with `<link rel="alternate" type="text/markdown">` (set in `Layout.astro`), for example `/community` → `/community.md`. Only the page's `<main>` element is converted, so the header, footer and banners stay out.
+- **`/llms.txt`** ([llmstxt.org](https://llmstxt.org)): a site summary plus links to the Markdown pages, grouped by section. Sections match path prefixes listed in `SECTIONS`; pages outside them are listed under Overview. Posts go under Releases, News (latest 20) and Optional.
+- **`/llms-full.txt`**: the Markdown of every page in `llms.txt` except the Optional section, in one file.
+- **Agent skills** ([agentskills.io](https://agentskills.io/specification)) are templates in `src/skills/<name>/SKILL.md`, published at `/.well-known/agent-skills/<name>/SKILL.md`. Placeholders such as `{{mageosVersion}}` and `{{php.minimum}}` are filled from the same version feed as the System Requirements page (`getLatestSpecs()`), so never write a Mage-OS version or requirement into a skill by hand. The build validates each skill and publishes `/.well-known/agent-skills/index.json` with SHA-256 digests (`src/integrations/agentSkills.ts`), so agents can install them with `npx skills add https://mage-os.org --skill mage-os`. The `mage-os` skill restates the Get Started pages and release notes; update it when install, migration or upgrade steps change, not for a new release.
+- `public/robots.txt` declares [Content Signals](https://contentsignals.org) and `public/_headers` adds `Link` headers on the homepage for agent discovery.
+
+Inside `<main>`, scripts, SVG icons, forms, `aria-hidden` elements and images without alt text are left out. Add `data-llms-ignore` to anything else agents should skip:
+
+```html
+<div data-llms-ignore>Interactive-only content</div>
+```
+
+Cloudflare also serves Markdown for `Accept: text/markdown` requests on the HTML URLs (its Markdown for Agents zone setting), converted from the whole page.
+
+---
+
 ## Checklist for New Pages
 
 1. [ ] Import Layout and PageHero
@@ -871,8 +916,9 @@ All color combinations must maintain sufficient contrast in both modes.
 5. [ ] Use Callout instead of blockquote for notices
 6. [ ] Use CodeBlock for code snippets
 7. [ ] Include dark mode variants for all custom styles
-8. [ ] Run `npm run check` before committing
-9. [ ] Test in both light and dark modes
+8. [ ] End internal links in a slash (see [Internal Links End in a Slash](#internal-links-end-in-a-slash))
+9. [ ] Run `npm run check` before committing
+10. [ ] Test in both light and dark modes
 
 ---
 
